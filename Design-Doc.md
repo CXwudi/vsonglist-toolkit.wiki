@@ -1,20 +1,34 @@
+# Design Doc
 
-A collection of
- small tools for managing vocaloid musics
+A collection of small tools for managing vocaloid song list
+
+## About Api/Impl separation
+
+Api/Impl separation is good. It can resolve cyclic dependencies, minimizing dependencies in the App layer, but it comes at the cost of verbose and tedious management.
+
+Therefore, api/impl separation is only applied when needed.
+
+## Project Structure (a.k.a Gradle Project Hierarchy)
 
 Group-name: `mikufan.cx.vtool.<layer>.<module>.[<api/imple>].<name>.[<<other folder structures>>]`
 
-Project structure 5 layers:
+The project is structured into 4 layers:
 
-| Layer       | Description                                                                                                      | Depends on               | Example                                      |
-|-------------|------------------------------------------------------------------------------------------------------------------|--------------------------|----------------------------------------------|
-| App         | Nothing special, just a spring-boot app/micronaut app/pure kotlin app/serverless function around a specific core logic. It handles and only handles the wiring and setup for a Core module. All business logic should go to next layer, Core layer| 1. Core<br>2. Component<br>3. Shared-module | A spring-boot app started from Clikt          |
-| Core | Starting from here, everything is a library, so dependencies are kept minimal.<br>The name of the module is the same as the wrapper app module but with a -core suffix. Multiple App module can share a single core module but discouraged.<br>Each module starts with a single `MainService` class as the main and starting point. Such class can be one of `Runnable`, `Consumer`, `Function`, `Producer` interface. Optionally the module can implement multiple of these interface where one delegate to another.<br>The MainService of course need to delegate some logic to other components, in which the component can either be embedded inside this module, or saperately implemented in the component module to share common logics.<br>`MainService` should contain all necessary business logic codes (including IO operation) so that the App module can just run it after a proper setup| 1. Component<br>2. Shared | The core logic of exporting a niconico favorite list into a vocadb importable CSV file |
-| Component | Anything that are shared between Core or Component layers should go here.<br>All Component modules are separated into api/impl two modules to minimize library dependencies declaration, except if a component module is only used by Core layers.  | 1.Shared | Api Interfaces, IO readers/writers  |
-| Shared | Only contains POJOs and enums, possibly some other utility |  | CSV file models |
+| Layer | Description | Depends on | Example |
+|--|--|--|--|
+| App         | This is a simple spring-boot app/micronaut app/pure kotlin app/serverless function that revolves around a specific core logic. It is responsible for the configuration and setup of a Core module. All business logic should be placed in the next layer, the Core layer| 1. Core<br>2. Component<br>3. Shared-module | A spring-boot app initiated from Clikt          |
+| Core | From this point onwards, everything is a library, hence dependencies are kept to a minimum.<br>The module's name is identical to the wrapper app module but with a -core suffix. It's possible for multiple App modules to share a single core module, but it's not recommended.<br>Each module begins with a single `MainService` class as the primary entry point. This class can be one of `Runnable`, `Consumer`, `Function`, `Producer` interface. Optionally, the module can implement multiple of these interfaces where one delegates to another.<br>The `MainService` needs to delegate some logic to other components, which can either be embedded within this module, or separately implemented in the component module to share common logics.<br>`MainService` should include all necessary business logic codes (including IO operation) so that the App module can just run it after a proper setup| 1. Component<br>2. Shared | The core functionality of exporting a niconico favorite list into a vocadb importable CSV file |
+| Component | Any shared elements between Core or Component layers should be placed here.<br>All Component modules are divided into api/impl two modules to minimize library dependencies declaration, unless a component module is only used by Core layers.  | 1.Shared | Api Interfaces, IO readers/writers  |
+| Shared | This layer only contains POJOs and enums, and possibly some other utilities |  | CSV file models |
 
-No need to create everything at the beginning.
+There's no need to create everything from the start.
 
-Start by App, Core, and Shared first, where Core modules contains all classes from the Component layer, without any api/impl separation
+Begin with App, Core, and Shared first, where Core modules contain all classes from the Component layer, without any api/impl separation
 
-Then later on when more and more apps are created, we can start extracting common codes into the Component layer, with api/impl separation.
+As more apps are created, common codes can be extracted into the Component layer, with api/impl separation.
+
+## About Api/Impl separation
+
+Api/Impl separation is beneficial. It can solve cyclic dependencies, minimizing dependencies in the App layer, but it requires more management.
+
+Therefore, api/impl separation is only applied when necessary.
