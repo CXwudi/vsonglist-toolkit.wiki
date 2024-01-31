@@ -2,12 +2,6 @@
 
 A collection of small tools for managing vocaloid song list
 
-## About Api/Impl separation
-
-Api/Impl separation is good. It can resolve cyclic dependencies, minimizing dependencies in the App layer, but it comes at the cost of verbose and tedious management.
-
-Therefore, api/impl separation is only applied when needed.
-
 ## Project Structure (a.k.a Gradle Project Hierarchy)
 
 Group-name: `mikufan.cx.vtool.<layer>.<module>.[<api/imple>].<name>.[<<other folder structures>>]`
