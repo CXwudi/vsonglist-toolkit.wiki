@@ -1,5 +1,3 @@
-# Design Doc
-
 A collection of small tools for managing vocaloid song list
 
 ## Project Structure (a.k.a Gradle Project Hierarchy)
