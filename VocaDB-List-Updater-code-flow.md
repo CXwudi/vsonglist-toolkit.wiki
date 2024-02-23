@@ -2,12 +2,15 @@ Very easy too:
 
 input:
 1. `list` <- list of (`songId`, `note`)
-2. `listId`
+2. `listId` (optional)
 
 flow:
 
 ```
-json <- GET /api/songLists/:listId/for-edit
+if (listId != null):
+  json <- GET /api/songLists/:listId/for-edit
+else:
+  json <- create raw template json
 
 listJson <- map each item in list into format 
 {
@@ -20,5 +23,5 @@ listJson <- map each item in list into format
 
 json[songLinks] = listJson
 
-POST /api/songLists
+POST /api/songLists with json
 ```
