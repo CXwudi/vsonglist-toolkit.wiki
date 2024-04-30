@@ -16,7 +16,8 @@ For (i in nicoList) {
 	If (found) vocadbList += i
 	Else notFoundList += i
 }
-
-Write(vocadbList)
-Write(notFoundList)
 ```
+
+output:
+1. `vocadbList`: list of found entry, that is a pair of (`vocadb entry id`, `note`)
+2. `notFoundList`: list of nico nico videos that not recorded in VocaDB, that each is a pair of (`niconico entry id`, `note`)
