@@ -1,6 +1,7 @@
 Very easy:
 
 input:
+
 1. `nicoListId`
 2. custom sort order (optional)
 
@@ -19,5 +20,6 @@ For (i in nicoList) {
 ```
 
 output:
+
 1. `vocadbList`: list of found entry, that is a pair of (`vocadb entry id`, `note`)
 2. `notFoundList`: list of nico nico videos that not recorded in VocaDB, that each is a pair of (`niconico entry id`, `note`)
