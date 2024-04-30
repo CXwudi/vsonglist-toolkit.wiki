@@ -1,12 +1,18 @@
 Very easy:
 
+input:
+1. `nicoListId`
+2. custom sort order (optional)
+
+flow:
+
 ``` text
-Nicolist <- api call with custom sort order support
+Nicolist <- api call against `nicoListId` with custom sort order
 vocadbList = []
 notFoundList = []
 
 For (i in nicoList) {
-	vocadbId <- findMapping(i)
+	vocadbId <- findMappingWithCaching(i)
 	If (found) vocadbList += i
 	Else notFoundList += i
 }
